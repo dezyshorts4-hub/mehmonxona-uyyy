@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a1f3d 0%, #1a3a6e 100%);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 31, 61, 0.95);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffd700;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    .signin-btn {
+      padding: 10px 28px;
+      background: transparent;
+      color: #ffd700;
+      border: 2px solid #ffd700;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .signin-btn:hover {
+      background: #ffd700;
+      color: #0a1f3d;
+    }
+
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)), 
+                  url('https://source.unsplash.com/random/1920x1080/?luxury-hotel') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-content h1 {
+      font-size: 4.2rem;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.7);
+    }
+
+    .hero-content p {
+      font-size: 1.5rem;
+      margin-bottom: 40px;
+    }
+
+    .search-bar {
+      background: rgba(255,255,255,0.95);
+      color: #333;
+      border-radius: 60px;
+      padding: 18px 25px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      max-width: 990px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .search-field {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      border-right: 1px solid #ddd;
+    }
+
+    .search-field:last-child {
+      border-right: none;
+    }
+
+    .search-btn {
+      padding: 16px 48px;
+      background: #ffd700;
+      color: #0a1f3d;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .search-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(255, 215, 0, 0.4);
+    }
+
+    .destinations {
+      padding: 120px 60px 80px;
+      background: #f8f9fa;
+      color: #222;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 70px;
+      color: #0a1f3d;
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 30px;
+    }
+    .card {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+      transition: all 0.5s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+    }
+
+    .card-image {
+      height: 340px;
+      position: relative;
+      border: 8px solid #ffffff;          
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .card:hover .card-image img {
+      transform: scale(1.08) rotate(6deg);
+    }
+
+    .extra-images {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .card:hover .extra-images {
+      display: grid;
+      opacity: 1;
+    }
+
+    .extra-images img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 3px solid #ffffff;        
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .card-info {
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .card-info h3 {
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+
+    .flag {
+      font-size: 1.9rem;
+      margin-right: 10px;
+    }
+
+    .discount {
+      color: #d32f2f;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      background: #0a1f3d;
+      color: #aaa;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">StayVista</div>
+    <nav>
+      <a href="#">Uylar</a>
+      <a href="#">Manzillar</a>
+      <a href="#">Tajribalar</a>
+      <a href="#">Contaclar</a>
+    </nav>
+    <button class="signin-btn">Sign In</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Discover Your Perfect Escape</h1>
+      <p>Book luxury hotels and unique stays worldwide with StayVista</p>
+      
+      <div class="search-bar">
+        <input type="text" id="destination-input" class="search-field" placeholder="Destination (e.g. Dubai, Turkey)" list="destinations">
+        <input type="text" class="search-field" placeholder="Check-in — Check-out" onfocus="(this.type='date')">
+        <input type="text" class="search-field" placeholder="2 Guests">
+        <button class="search-btn" id="search-button">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="destinations">
+    <h2 class="section-title">Ommabop yo'nalishlar</h2>
+    
+    <div class="cards-container">
+     
+      <a href="Dubai.html" class="card" data-destination="dubai">
+        <div class="card-image">
+          <img src="1.png" alt="Dubai">
+          <div class="extra-images">
+            <img src="1-1.png" alt="">
+            <img src="1-2.png" alt="">
+            <img src="1-3.png" alt="">
+            <img src="1-4.png" alt="">
+          </div>
+        </div>
+        <div class="card-info">
+          <h3><span class="flag">🇦🇪</span> Dubai</h3>
+          <p class="discount">Up to 67% OFF</p>
+        </div>
+      </a>
+
+      <a href="Japan.html" class="card" data-destination="japan">
+        <div class="card-image">
+          <img src="2.png" alt="Japan">
+          <div class="extra-images">
+            <img src="2-1.png" alt="">
+            <img src="2-2.png" alt="">
+            <img src="2-3.png" alt="">
+            <img src="2-4.png" alt="">
+          </div>
+        </div>
+        <div class="card-info">
+          <h3><span class="flag">🇯🇵</span> Japan</h3>
+          <p class="discount">Up to 87% OFF</p>
+        </div>
+      </a>
+
+      <a href="United_States.html" class="card" data-destination="united states">
+        <div class="card-image">
+          <img src="3.png" alt="USA">
+          <div class="extra-images">
+            <img src="3-1.png" alt="">
+            <img src="3-2.png" alt="">
+            <img src="3-3.png" alt="">
+            <img src="3-4.png" alt="">
+          </div>
+        </div>
+        <div class="card-info">
+          <h3><span class="flag">🇺🇸</span> United States</h3>
+          <p class="discount">Up to 45% OFF</p>
+        </div>
+      </a>
+
+      <a href="South_Korea.html" class="card" data-destination="south korea">
+        <div class="card-image">
+          <img src="4.png" alt="Korea">
+          <div class="extra-images">
+            <img src="4-1.png" alt="">
+            <img src="4-2.png" alt="">
+            <img src="4-3.png" alt="">
+            <img src="4-4.png" alt="">
+          </div>
+        </div>
+        <div class="card-info">
+          <h3><span class="flag">🇰🇷</span> South Korea</h3>
+          <p class="discount">Up to 55% OFF</p>
+        </div>
+      </a>
+
+      <a href="India.html" class="card" data-destination="india">
+        <div class="card-image">
+          <img src="5.png" alt="India">
+          <div class="extra-images">
+            <img src="5-1.png" alt="">
+            <img src="5-2.png" alt="">
+            <img src="5-3.png" alt="">
+            <img src="5-4.png" alt="">
+          </div>
+        </div>
+        <div class="card-info">
+          <h3><span class="flag">🇮🇳</span> India</h3>
+          <p class="discount">Up to 10% OFF</p>
+        </div>
+      </a>
+  </section>
+
+  <footer>
+    <p>StayVista • Luxury Hotel</p>
+  </footer>
+
+  <datalist id="destinations">
+    <option value="Dubai">
+    <option value="Japan">
+    <option value="United States">
+    <option value="South Korea">
+    <option value="India">
+    <option value="Germany">
+  </datalist>
+
+  <script>
+    // Search funksiyasi (typing qilganda ham, Search tugmasini bosganda ham ishlaydi)
+    const searchInput = document.getElementById('destination-input');
+    const searchButton = document.getElementById('search-button');
+    const cards = document.querySelectorAll('.card');
+
+    function filterCards() {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+
+      cards.forEach(card => {
+        const destination = card.getAttribute('data-destination');
+        // Agar input bo'sh bo'lsa — hammasini ko'rsat
+        if (!searchTerm) {
+          card.style.display = 'block';
+        } 
+        // Agar destination mos kelsa — ko'rsat
+        else if (destination.includes(searchTerm)) {
+          card.style.display = 'block';
+        } 
+        // Mos kelmasa — yashir
+        else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Har bir harf yozganda avtomatik filter (live search)
+    searchInput.addEventListener('input', filterCards);
+
+    // Search tugmasini bosganda ham ishlaydi
+    searchButton.addEventListener('click', filterCards);
+
+    // Enter tugmasini bosganda ham ishlaydi
+    searchInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        filterCards();
+      }
+    });
+  </script>
+
+</body>
+</html>
